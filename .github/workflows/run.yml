@@ -170,7 +170,6 @@ jobs:
               'cdn-domains.list https://ruleset.skk.moe/Clash/domainset/cdn.txt'
               'download-domains.list https://ruleset.skk.moe/Clash/domainset/download.txt'
               'speedtest-domains.list https://ruleset.skk.moe/Clash/domainset/speedtest.txt'
-              'ai-surge.list https://ruleset.skk.moe/List/non_ip/ai.conf'
               'cdn-surge.list https://ruleset.skk.moe/List/non_ip/cdn.conf'
               'download-surge.list https://ruleset.skk.moe/List/non_ip/download.conf'
               'apple-cn-surge.list https://ruleset.skk.moe/List/non_ip/apple_cn.conf'
@@ -480,14 +479,13 @@ jobs:
           source scripts/ruleset_metadata.sh
           cat 'custom/apple-intelligence.list' \
               'download/surge/AI.list' \
-              'download/special/ai-surge.list' \
               'download/meta/apple-intelligence.list' \
               'download/meta/category-ai-!cn.list' \
               'download/meta/ai.list' \
           > meta/ai.list
           merge_sources 'meta/ai.list' \
               'custom/apple-intelligence.list' 'download/surge/AI.list' \
-              'download/special/ai-surge.list' 'download/meta/apple-intelligence.list' \
+              'download/meta/apple-intelligence.list' \
               'download/meta/category-ai-!cn.list' 'download/meta/ai.list'
 
       - name: Merge ecommerce file

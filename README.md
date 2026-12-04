@@ -122,9 +122,9 @@ egern/
       <td> AI 规则集合 <br> 包含 OpenAI， Gemini，Copilot，Claude，Apple Intelligence，Groq，Perplexity，xAI，Cursor 等
       <br> 规则源:
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
-      <a href="https://github.com/SukkaW/Surge">@SukkaW/Surge</a>
       <a href="https://github.com/ConnersHua/RuleGo">@ConnersHua/RuleGo</a>
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
+      <a href="custom/apple-intelligence.list">本仓库 · Apple Intelligence</a>
       </td>
     </tr>
     <tr>

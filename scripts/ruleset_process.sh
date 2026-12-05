@@ -22,6 +22,36 @@ clash_domain_to_classical(){
     }' $1
 }
 
+filter_broad_rules() {
+    local ruleset="$1" tlds="" drop_keywords=0
+    # Keep explicitly listed brand TLDs in service rules. The routing aggregates
+    # and LAN lists deliberately use broader suffixes.
+    case "$ruleset" in
+        cn|gfw|proxy|tld-proxy|private|fake-ip-filter) cat; return ;;
+        apple) tlds="apple" ;;
+        ecommerce) tlds="amazon aws gucci imdb kindle nike target walmart xn--cckwcxetd xn--jlq480n2rg yamaxun zappos" ;;
+        games) tlds="playstation xbox" ;;
+        google) tlds="android chrome dclk gbiz gle gmail goog google guge hangout nexus xn--flw351e xn--qcka1pmc youtube" ;;
+        hbo) tlds="hbo" ;;
+        mail) tlds="gmail hotmail" ;;
+        media) tlds="hbo youtube" ;;
+        microsoft) tlds="azure bing hotmail microsoft office onedrive skype windows xbox" ;;
+        niconico) tlds="nico" ;;
+        onedrive) tlds="onedrive" ;;
+        socialmedia-cn) tlds="sina weibo xn--9krt00a" ;;
+        youtube) tlds="youtube" ;;
+    esac
+    case "$ruleset" in
+        gits|google|mail|microsoft|onedrive) drop_keywords=1 ;;
+    esac
+    awk -F, -v tlds=" $tlds " -v drop_keywords="$drop_keywords" '
+        { domain = tolower($2); sub(/\.$/, "", domain) }
+        $1 == "DOMAIN-SUFFIX" && domain !~ /\./ && !index(tlds, " " domain " ") { next }
+        $1 == "DOMAIN-KEYWORD" && drop_keywords { next }
+        { print }
+    '
+}
+
 format_ruleset_no_cidr() {
     awk -F, '
         /^IP-CIDR/ {

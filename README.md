@@ -23,6 +23,8 @@
 
 支持注释的规则列表和 YAML 文件顶部会写入构建时间和实际使用的上游文件链接，便于核对来源。
 
+服务规则在去重前过滤过宽的单段域名后缀，表中涉及的品牌专用顶级域仍可匹配。用于地域或通用代理分流的规则集可包含顶级域。
+
 上游清单里的 `v2fly:<名称>` 对应 V2Fly 的 `data/<名称>`，构建时会展开其中引用的规则文件。查看某个发布规则的完整来源，以文件顶部的 `Sources` 为准。
 
 收集于互联网，面向 mihomo/clash.meta、surge、loon、stash、shadowrocket、quantumultx 和 egern 多个代理工具的定制 [规则集](https://github.com/BlackCCCat/rule-set/tree/ruleset)
@@ -360,15 +362,10 @@ egern/
     </tr>
     <tr>
       <td><code>google</code></td>
-      <td> Google 谷歌服务
+      <td>Google 服务域名和 IP 段。域名使用 V2Fly 的 Google 清单，过滤广告与追踪条目。需要拦截 Google 主域下的广告子域时，请将广告规则放在 <code>google</code> 之前。
       <br> 规则源:
-      <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
-      <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
-      <a href="https://github.com/Loyalsoldier/clash-rules">@Loyalsoldier/clash-rules</a>
-      <a href="https://github.com/Loyalsoldier/surge-rules">@Loyalsoldier/surge-rules</a>
-      <a href="https://github.com/sve1r/Rules-For-Quantumult-X">@sve1r/Rules-For-Quantumult-X</a>
-      <a href="https://github.com/v2fly/domain-list-community">@v2fly/domain-list-community</a>
-      <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
+      <a href="https://github.com/v2fly/domain-list-community/blob/master/data/google">V2Fly · Google 域名</a>
+      <a href="https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/classical/google.list">MetaCubeX · Google IP 段</a>
       </td>
     </tr>
     <tr>

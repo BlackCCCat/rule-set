@@ -114,6 +114,24 @@ def read_dlc(directory, name, ancestors=()):
     return rules, sources
 
 
+def google_service_rules(entries):
+    excluded = {
+        "amp.dev",
+        "ssl-google-analytics.l.google.com",
+        "www-google-analytics.l.google.com",
+        "www-googletagmanager.l.google.com",
+    }
+    excluded.update(rule.split(",", 1)[1].lower() for rule, tags in entries if "ads" in tags)
+    # A tagged suffix can also appear as an untagged exact rule (e.g. @cn).
+    for rule, _ in entries:
+        kind, domain = rule.split(",", 1)
+        if kind not in {"DOMAIN", "DOMAIN-SUFFIX"}:
+            continue
+        labels = domain.lower().split(".")
+        if not any(".".join(labels[i:]) in excluded for i in range(len(labels))):
+            yield rule
+
+
 def main():
     sources = json.loads(Path(__file__).with_name("surge_sources.json").read_text(encoding="utf-8"))
     dlc_directory = Path(sys.argv[1])
@@ -126,7 +144,10 @@ def main():
                 try:
                     if upstream.startswith("v2fly:"):
                         entries, files = read_dlc(dlc_directory, upstream.removeprefix("v2fly:"))
-                        rules.update(dict.fromkeys(rule for rule, _ in entries))
+                        domain_rules = google_service_rules(entries) if name == "Google" else (
+                            rule for rule, _ in entries
+                        )
+                        rules.update(dict.fromkeys(domain_rules))
                         links.update(files)
                     else:
                         rules.update(dict.fromkeys(fetch_list(upstream)))

@@ -31,7 +31,7 @@ filter_broad_rules() {
         apple) tlds="apple" ;;
         ecommerce) tlds="amazon aws gucci imdb kindle nike target walmart xn--cckwcxetd xn--jlq480n2rg yamaxun zappos" ;;
         games) tlds="playstation xbox" ;;
-        google) tlds="android chrome dclk gbiz gle gmail goog google guge hangout nexus xn--flw351e xn--qcka1pmc youtube" ;;
+        google) tlds="gmail" ;;
         hbo) tlds="hbo" ;;
         mail) tlds="gmail hotmail" ;;
         media) tlds="hbo youtube" ;;

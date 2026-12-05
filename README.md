@@ -362,10 +362,10 @@ egern/
     </tr>
     <tr>
       <td><code>google</code></td>
-      <td>Google 服务域名和 IP 段。域名使用 V2Fly 的 Google 清单，过滤广告与追踪条目。需要拦截 Google 主域下的广告子域时，请将广告规则放在 <code>google</code> 之前。
+      <td>Google 搜索、账号、Gmail、Drive、地图、翻译、相册、Play 和更新服务的域名。这份规则只包含域名。常用 API 和静态资源按需保留。YouTube 使用 <code>youtube</code>。共用域名下的广告仍按配置中的广告规则处理。
       <br> 规则源:
-      <a href="https://github.com/v2fly/domain-list-community/blob/master/data/google">V2Fly · Google 域名</a>
-      <a href="https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/classical/google.list">MetaCubeX · Google IP 段</a>
+      <a href="custom/google-services.list">本仓库 · Google 常用服务</a>
+      <a href="https://github.com/v2fly/domain-list-community/blob/master/data/google">V2Fly · Google 地区搜索域名</a>
       </td>
     </tr>
     <tr>
@@ -1554,13 +1554,11 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/google.mrs">[meta/domain] google(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/google.list">[meta/domain] google(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.mrs">[meta/ipcidr] google(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.list">[meta/ipcidr] google(text)</a></td>
+        <td></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/google.mrs">[stash/domain] google(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/google.list">[stash/domain] google(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/google.mrs">[stash/ipcidr] google(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/google.list">[stash/ipcidr] google(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>

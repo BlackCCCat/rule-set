@@ -114,22 +114,14 @@ def read_dlc(directory, name, ancestors=()):
     return rules, sources
 
 
-def google_service_rules(entries):
-    excluded = {
-        "amp.dev",
-        "ssl-google-analytics.l.google.com",
-        "www-google-analytics.l.google.com",
-        "www-googletagmanager.l.google.com",
-    }
-    excluded.update(rule.split(",", 1)[1].lower() for rule, tags in entries if "ads" in tags)
-    # A tagged suffix can also appear as an untagged exact rule (e.g. @cn).
-    for rule, _ in entries:
-        kind, domain = rule.split(",", 1)
-        if kind not in {"DOMAIN", "DOMAIN-SUFFIX"}:
-            continue
-        labels = domain.lower().split(".")
-        if not any(".".join(labels[i:]) in excluded for i in range(len(labels))):
-            yield rule
+def google_search_domains(source):
+    """Keep Google's regional search domains without expanding product includes."""
+    regional = re.compile(r"google\.(?:cat|(?:(?:co|com|ne|org|net)\.)?[a-z]{2})")
+    for line in source.read_text(encoding="utf-8").splitlines():
+        fields = line.partition("#")[0].split()
+        if fields and "@ads" not in fields[1:] and regional.fullmatch(fields[0]):
+            for prefix in ("", "www.", "accounts."):
+                yield f"DOMAIN,{prefix}{fields[0]}"
 
 
 def main():
@@ -143,12 +135,14 @@ def main():
             for upstream in upstreams:
                 try:
                     if upstream.startswith("v2fly:"):
-                        entries, files = read_dlc(dlc_directory, upstream.removeprefix("v2fly:"))
-                        domain_rules = google_service_rules(entries) if name == "Google" else (
-                            rule for rule, _ in entries
-                        )
-                        rules.update(dict.fromkeys(domain_rules))
-                        links.update(files)
+                        source_name = upstream.removeprefix("v2fly:")
+                        if name == "Google" and source_name == "google":
+                            rules.update(dict.fromkeys(google_search_domains(dlc_directory / source_name)))
+                            links.add(DLC_URL + source_name)
+                        else:
+                            entries, files = read_dlc(dlc_directory, source_name)
+                            rules.update(dict.fromkeys(rule for rule, _ in entries))
+                            links.update(files)
                     else:
                         rules.update(dict.fromkeys(fetch_list(upstream)))
                         links.add(upstream)

@@ -96,7 +96,7 @@ jobs:
               record_sources "$file" "https://github.com/BlackCCCat/rule-set/tree/master/${file#./}"
           done
 
-          ipcidr_lists=('facebook' 'telegram' 'twitter' 'google' 'netflix' 'private')
+          ipcidr_lists=('facebook' 'telegram' 'twitter' 'netflix' 'private')
 
           for list in "${ipcidr_lists[@]}"; do
               echo >> "download/meta/${list}.list"
@@ -261,7 +261,7 @@ jobs:
           mail_sources_dir='download/special/mail-sources'
           mail_rule_names=('MailCom' 'Mailru' 'Protonmail' 'SpaceMail' 'TempMail' 'Yahoo')
 
-          mail_source_files=('download/surge/Google.list' 'download/surge/Microsoft.list')
+          mail_source_files=('custom/google-services.list' 'download/surge/Microsoft.list')
           for list in "${mail_rule_names[@]}"; do
               mail_source_files+=("$mail_sources_dir/${list}.list")
           done
@@ -298,6 +298,9 @@ jobs:
           cp 'download/special/apple_update.list.sources' 'meta/apple_update.list.sources'
           cp 'download/special/mail.list' 'meta/mail.list'
           cp 'download/special/mail.list.sources' 'meta/mail.list.sources'
+          cat 'download/surge/Google.list' > 'meta/google.list'
+          awk '/^DOMAIN(-SUFFIX)?,/' 'custom/google-services.list' >> 'meta/google.list'
+          merge_sources 'meta/google.list' 'download/surge/Google.list' 'custom/google-services.list'
 
       - name: Merge files
         run: |
@@ -306,11 +309,11 @@ jobs:
           src2_dir="download/surge"
           dst_dir="meta"
 
-          src1_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'douyin' 'private')
+          src1_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'douyin' 'private')
 
-          src2_names=('Talkatone' 'OneDrive' 'PayPal' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Bahamut' 'HBO' 'Disney' 'PrimeVideo' 'Netflix' 'Hulu' 'Abema' 'DMM' 'Niconico' 'AppleTV' 'DAZN' 'myTVSUPER' 'DouYin' 'Lan')
+          src2_names=('Talkatone' 'OneDrive' 'PayPal' 'BiliBili' 'GoogleFCM' 'YouTube' 'Spotify' 'Twitch' 'Bahamut' 'HBO' 'Disney' 'PrimeVideo' 'Netflix' 'Hulu' 'Abema' 'DMM' 'Niconico' 'AppleTV' 'DAZN' 'myTVSUPER' 'DouYin' 'Lan')
 
-          dst_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tv' 'dazn' 'mytvsuper' 'douyin' 'private')
+          dst_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tv' 'dazn' 'mytvsuper' 'douyin' 'private')
 
           for i in "${!dst_names[@]}"; do
               src1_file="$src1_dir/${src1_names[i]}.list"

@@ -105,6 +105,13 @@ jobs:
                   "https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geoip/classical/${list}.list"
           done
 
+          google_ipranges_url='https://www.gstatic.com/ipranges'
+          for name in goog cloud; do
+              curl -fsSL --retry 3 --max-time 30 "$google_ipranges_url/$name.json" -o "download/meta/$name.json"
+          done
+          python3 scripts/google_service_cidrs.py download/meta/goog.json download/meta/cloud.json > download/meta/google.list
+          record_sources 'download/meta/google.list' "$google_ipranges_url/goog.json" "$google_ipranges_url/cloud.json"
+
           files=(
               'iplocation-reject.list https://github.com/SunsetMkt/anti-ip-attribution/raw/refs/heads/main/generated/rule-set-reject.list'
               'iplocation-direct.list https://github.com/SunsetMkt/anti-ip-attribution/raw/refs/heads/main/generated/rule-set-direct.list'
@@ -298,9 +305,9 @@ jobs:
           cp 'download/special/apple_update.list.sources' 'meta/apple_update.list.sources'
           cp 'download/special/mail.list' 'meta/mail.list'
           cp 'download/special/mail.list.sources' 'meta/mail.list.sources'
-          cat 'download/surge/Google.list' > 'meta/google.list'
+          cat 'download/surge/Google.list' 'download/meta/google.list' > 'meta/google.list'
           awk '/^DOMAIN(-SUFFIX)?,/' 'custom/google-services.list' >> 'meta/google.list'
-          merge_sources 'meta/google.list' 'download/surge/Google.list' 'custom/google-services.list'
+          merge_sources 'meta/google.list' 'download/surge/Google.list' 'download/meta/google.list' 'custom/google-services.list'
 
       - name: Merge files
         run: |

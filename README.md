@@ -362,10 +362,12 @@ egern/
     </tr>
     <tr>
       <td><code>google</code></td>
-      <td>Google 搜索、账号、Gmail、Drive、地图、翻译、相册、Play 和更新服务的域名。这份规则只包含域名。常用 API 和静态资源按需保留。YouTube 使用 <code>youtube</code>。共用域名下的广告仍按配置中的广告规则处理。
+      <td>Google 搜索、账号、Gmail、Drive、地图、翻译、相册、Play 和更新服务的域名及 Google 服务 IP 段。IP 使用 Google 公布的地址范围，扣除 Cloud 客户公开网段。Google 服务之间可能共用 IP，广告和 YouTube 仍建议用各自的域名规则优先分流。
       <br> 规则源:
       <a href="custom/google-services.list">本仓库 · Google 常用服务</a>
       <a href="https://github.com/v2fly/domain-list-community/blob/master/data/google">V2Fly · Google 地区搜索域名</a>
+      <a href="https://www.gstatic.com/ipranges/goog.json">Google · 地址范围</a>
+      <a href="https://www.gstatic.com/ipranges/cloud.json">Google Cloud · 客户地址范围（排除）</a>
       </td>
     </tr>
     <tr>
@@ -1554,11 +1556,13 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/google.mrs">[meta/domain] google(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/google.list">[meta/domain] google(text)</a></td>
-        <td></td>
+        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.mrs">[meta/ipcidr] google(mrs)</a><br><br>
+        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.list">[meta/ipcidr] google(text)</a></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/google.mrs">[stash/domain] google(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/google.list">[stash/domain] google(text)</a></td>
-        <td></td>
+        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/google.mrs">[stash/ipcidr] google(mrs)</a><br><br>
+        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/google.list">[stash/ipcidr] google(text)</a></td>
         <td></td>
     </tr>
     <tr>

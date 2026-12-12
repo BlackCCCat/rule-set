@@ -1,0 +1,6 @@
+# Updated: 2026-12-12 20:24:38 (UTC+8)
+# Sources:
+# - https://github.com/BlackCCCat/rule-set/tree/master/custom/apns.list
+identity.apple.com
++.akadns.net
++.push.apple.com

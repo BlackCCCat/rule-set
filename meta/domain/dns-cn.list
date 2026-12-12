@@ -1,0 +1,6 @@
+# Updated: 2026-12-12 20:24:38 (UTC+8)
+# Sources:
+# - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ChinaDNS.list
++.dns.alidns.com
++.doh.360.cn
++.doh.pub

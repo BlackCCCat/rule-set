@@ -494,7 +494,7 @@ egern/
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
       <a href="https://github.com/dler-io/Rules">@dler-io/Rules</a>
       <a href="https://github.com/GeQ1an/Rules">@GeQ1an/Rules</a>
-      <a href="https://github.com/Loyalsoldier/clash-rules">@Loyalsoldier/clash-rules</a>
+      <a href="https://github.com/Loyalsoldier/clash-rules/blob/release/private.txt">@Loyalsoldier/clash-rules · 私有域名</a>
       <a href="https://github.com/Loyalsoldier/surge-rules">@Loyalsoldier/surge-rules</a>
       <a href="https://github.com/SukkaW/Surge">@SukkaW/Surge</a>
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>

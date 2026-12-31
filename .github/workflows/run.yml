@@ -79,6 +79,13 @@ jobs:
           mkdir -p egern
           mkdir -p push
 
+      - name: Restore previous upstream downloads
+        uses: actions/cache/restore@v5
+        with:
+          path: .rule-sources
+          key: rule-sources-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: rule-sources-v1-
+
       - name: Download meta ruleset
         run: |
           source scripts/ruleset_metadata.sh
@@ -107,7 +114,7 @@ jobs:
 
           google_ipranges_url='https://www.gstatic.com/ipranges'
           for name in goog cloud; do
-              curl -fsSL --retry 3 --max-time 30 "$google_ipranges_url/$name.json" -o "download/meta/$name.json"
+              require_source python3 scripts/download_source.py "$google_ipranges_url/$name.json" "download/meta/$name.json"
           done
           python3 scripts/google_service_cidrs.py download/meta/goog.json download/meta/cloud.json > download/meta/google.list
           record_sources 'download/meta/google.list' "$google_ipranges_url/goog.json" "$google_ipranges_url/cloud.json"
@@ -126,7 +133,7 @@ jobs:
 
           for file in "${files[@]}"; do
               set -- $file
-              download_with_sources "$2" "download/meta/$1" || { echo "Download Failed: $1"; exit 1; }
+              download_with_sources "$2" "download/meta/$1"
           done
 
           sed -n '/## >> 抖音/,/##/{//!p}' "download/meta/DouYin.list" > tmp.list && mv tmp.list "download/meta/douyin.list"
@@ -137,10 +144,11 @@ jobs:
           done
 
       - name: Download surge ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
 
-          python3 scripts/fetch_surge_sources.py domain-list-community/data
+          require_source python3 scripts/fetch_surge_sources.py domain-list-community/data
 
           files=(
               'GFW-IP.list https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list'
@@ -158,7 +166,7 @@ jobs:
 
           for file in "${files[@]}"; do
               set -- $file
-              download_with_sources "$2" "download/surge/$1" || { echo "Download Failed: $1"; exit 1; }
+              download_with_sources "$2" "download/surge/$1"
           done
 
           # The direct Global sources mostly contain domains. Keep the upstream IP rules too.
@@ -170,6 +178,7 @@ jobs:
           done
 
       - name: Download special ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
 
@@ -200,7 +209,7 @@ jobs:
 
           for file in "${files[@]}"; do
               set -- $file
-              download_with_sources "$2" "download/special/$1" || { echo "Download Failed: $1"; exit 1; }
+              download_with_sources "$2" "download/special/$1"
           done
 
           record_sources 'download/special/telegram-ip-rules.list' \
@@ -286,6 +295,7 @@ jobs:
           merge_sources 'download/special/mail.list' "${mail_source_files[@]}"
 
       - name: Copy single files
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
 
@@ -310,6 +320,7 @@ jobs:
           merge_sources 'meta/google.list' 'download/surge/Google.list' 'download/meta/google.list' 'custom/google-services.list'
 
       - name: Merge files
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           src1_dir="download/meta"
@@ -332,6 +343,7 @@ jobs:
           done
 
       - name: Merge httpdns file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/meta/category-httpdns-cn.list' \
@@ -344,6 +356,7 @@ jobs:
               'download/surge/HTTPDNS.list'
 
       - name: Merge adrules file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/Adrules.list' \
@@ -360,6 +373,7 @@ jobs:
               'meta/httpdns.list'
 
       - name: Merge cdn file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/special/cdn-domains.list' \
@@ -375,12 +389,14 @@ jobs:
               'download/meta/category-cdn-!cn.list' 'custom/cdn.list'
 
       - name: Merge iplocation-direct file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           grep -vxF -f 'meta/cdn.list' 'download/meta/iplocation-direct.list' > 'meta/iplocation-direct.list'
           merge_sources 'meta/iplocation-direct.list' 'download/meta/iplocation-direct.list'
 
       - name: Merge iplocation-proxy file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/meta/iplocation-proxy.list' \
@@ -395,6 +411,7 @@ jobs:
               'download/surge/LocDouyin.list' 'download/surge/LocKuaiShou.list'
 
       - name: Merge apple-proxy file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/apple-intelligence.list' \
@@ -406,6 +423,7 @@ jobs:
               'download/surge/AppleProxy.list'
 
       - name: Merge apple-cn file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/special/apple-cn-surge.list' \
@@ -415,6 +433,7 @@ jobs:
               'download/special/apple-cn-surge.list' 'download/special/apple-china.list'
 
       - name: Merge apple file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/apple.list' \
@@ -427,6 +446,7 @@ jobs:
               'download/meta/apple.list' 'download/surge/Apple.list'
 
       - name: Merge microsoft file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/microsoft.list' \
@@ -437,6 +457,7 @@ jobs:
               'custom/microsoft.list' 'download/meta/microsoft.list' 'download/surge/Microsoft.list'
 
       - name: Merge games-cn file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/meta/category-game-accelerator-cn.list' \
@@ -452,6 +473,7 @@ jobs:
               'download/surge/SteamCN.list' 'download/surge/GameDownloadCN.list'
 
       - name: Merge games file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'meta/games-cn.list' \
@@ -467,6 +489,7 @@ jobs:
               'download/surge/Game.list' 'download/surge/GameDownload.list'
 
       - name: Merge gits file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/GitHub.list' \
@@ -485,6 +508,7 @@ jobs:
               'download/meta/gitee.list' 'download/meta/gitbook.list'
 
       - name: Merge ai file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/apple-intelligence.list' \
@@ -499,6 +523,7 @@ jobs:
               'download/meta/category-ai-!cn.list' 'download/meta/ai.list'
 
       - name: Merge ecommerce file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/Amazon.list' \
@@ -518,6 +543,7 @@ jobs:
               'download/meta/shopify.list'
 
       - name: Merge crypto file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/crypto.list' \
@@ -533,6 +559,7 @@ jobs:
               'download/meta/category-cryptocurrency.list' 'download/meta/wise.list'
 
       - name: Merge socialmedia-cn file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/NGA.list' \
@@ -557,6 +584,7 @@ jobs:
               'download/meta/douban.list' 'download/meta/coolapk.list'
 
       - name: Merge socialmedia file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/telegram.list' \
@@ -584,6 +612,7 @@ jobs:
               'download/meta/signal.list' 'download/meta/category-social-media-!cn.list'
 
       - name: Merge tiktok file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/TikTok.list' \
@@ -595,6 +624,7 @@ jobs:
               'download/special/tiktok-host.list'
 
       - name: Merge requested additional rulesets
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
 
@@ -622,6 +652,7 @@ jobs:
               'download/special/telegram-asn.list'
 
       - name: Merge forum file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/surge/Reddit.list' \
@@ -631,6 +662,7 @@ jobs:
               'download/surge/Reddit.list' 'download/meta/category-forums.list'
 
       - name: Merge speedtest file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'custom/speedtest.list' \
@@ -648,6 +680,7 @@ jobs:
               'download/meta/test-ipv6.list' 'download/surge/Speedtest.list'
 
       - name: Merge gfw file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/meta/category-anticensorship.list' \
@@ -660,6 +693,7 @@ jobs:
               'download/surge/GFW.list' 'download/surge/GFW-IP.list'
 
       - name: Merge proxy file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'meta/crypto.list' \
@@ -678,6 +712,7 @@ jobs:
               'download/special/proxy-data.list' 'custom/proxy.list'
 
       - name: Merge dmca file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
           cat 'download/special/XIU2-trackers.list' \
@@ -698,6 +733,7 @@ jobs:
               'download/meta/category-pt.list' 'download/surge/Download.list'
 
       - name: Merge fake-ip-filter file
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_process.sh
           source scripts/ruleset_metadata.sh
@@ -714,6 +750,7 @@ jobs:
               'custom/domain/fake-ip-filter.list'
 
       - name: Deduplicate ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_process.sh
           source scripts/ruleset_metadata.sh
@@ -755,6 +792,7 @@ jobs:
           rm -f meta/fake-ip-filter.list
 
       - name: Generate meta domains
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               filename=$(basename "$file" .list)
@@ -769,6 +807,7 @@ jobs:
           done
 
       - name: Generate meta ipcidr
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               filename=$(basename "$file" .list)
@@ -785,6 +824,7 @@ jobs:
           rm -f meta/ipcidr/*-resolve.list
 
       - name: Generate meta classical ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           awk '!/^DOMAIN,|^DOMAIN-SUFFIX,|^IP-CIDR6?,/ { print }' meta/adrules.list > meta/classical/adrules.list
           awk '!/^DOMAIN,|^DOMAIN-SUFFIX,|^IP-CIDR6?,/ { print }' meta/cdn.list > meta/classical/cdn.list
@@ -794,15 +834,14 @@ jobs:
           awk '!/^DOMAIN,|^DOMAIN-SUFFIX,|^IP-CIDR6?,/ { print }' meta/media.list > meta/classical/media.list
           awk '!/^DOMAIN,|^DOMAIN-SUFFIX,|^IP-CIDR6?,/ { print }' meta/telegram.list > meta/classical/telegram.list
 
-      - name: Download and unzip `mihomo core`
+      - name: Install verified Mihomo release
+        if: env.inputs_unavailable != 'true'
         run: |
-          mihomo_version=$(curl -fsSL https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt)
-
-          wget "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-v3-${mihomo_version}.gz" -O - | gzip -d > ./mihomo
-
-          chmod +x ./mihomo
+          source scripts/ruleset_metadata.sh
+          require_source bash scripts/install_mihomo.sh
 
       - name: Generate mihomo mrs
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/domain/*.list ; do
               ./mihomo convert-ruleset domain text "${file}" "${file%.list}.mrs"
@@ -813,11 +852,13 @@ jobs:
           done
 
       - name: Generate stash ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           cp -r meta/. stash/
           rm -f stash/domain/fake-ip-filter*
 
       - name: Generate shadowrocket ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               awk '{
@@ -830,6 +871,7 @@ jobs:
           done
 
       - name: Generate quantumultx ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               awk -v filename="$(basename "$file" .list)" '{
@@ -852,6 +894,7 @@ jobs:
           rm -f quantumultx/*-resolve.list
 
       - name: Generate loon ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               awk '{
@@ -863,6 +906,7 @@ jobs:
           done
 
       - name: Generate egern ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               grep -q ',no-resolve$' "$file" && found_no_resolve=1 || found_no_resolve=0
@@ -930,6 +974,7 @@ jobs:
           done
 
       - name: Generate surge ruleset
+        if: env.inputs_unavailable != 'true'
         run: |
           for file in meta/*.list; do
               awk '{
@@ -941,6 +986,7 @@ jobs:
           done
 
       - name: Move files to push directory
+        if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
 
@@ -983,6 +1029,7 @@ jobs:
           cp -r egern/ push/
 
       - name: Git push assets to "ruleset" branch
+        if: env.inputs_unavailable != 'true'
         run: |
           cd push || exit 1
           git init
@@ -995,11 +1042,19 @@ jobs:
           git push -f origin ruleset
 
       - name: Purge jsdelivr CDN
+        if: env.inputs_unavailable != 'true'
         run: |
           cd push || exit 1
           for file in $(ls); do
               curl -i "https://purge.jsdelivr.net/gh/${{ github.repository }}@ruleset/${file}"
           done
+
+      - name: Save successful upstream downloads
+        if: env.inputs_unavailable != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: .rule-sources
+          key: rule-sources-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Delete old workflow runs
         uses: Mattraks/delete-workflow-runs@v2

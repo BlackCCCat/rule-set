@@ -11,10 +11,22 @@ record_sources() {
     printf '%s\n' "$@" | awk 'NF && !seen[$0]++' > "$(metadata_sidecar "$target")"
 }
 
+# Exit 75 signals a missing upstream with no usable fallback.
+require_source() {
+    local status=0
+    "$@" || status=$?
+    if [[ $status == 75 && -n ${GITHUB_ENV:-} ]]; then
+        echo "inputs_unavailable=true" >> "$GITHUB_ENV"
+        echo "::warning::Skipping publication. The previous ruleset remains available."
+        exit 0
+    fi
+    return "$status"
+}
+
 download_with_sources() {
     local url="$1"
     local target="$2"
-    curl -fsSL "$url" > "$target" || return 1
+    require_source python3 scripts/download_source.py "$url" "$target" || return $?
     record_sources "$target" "$url"
 }
 

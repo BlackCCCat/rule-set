@@ -4,10 +4,11 @@
 import ipaddress
 import json
 import re
-import subprocess
 import sys
 from functools import cache
 from pathlib import Path
+
+from download_source import SourceUnavailable, download
 
 
 DLC_URL = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
@@ -36,9 +37,7 @@ def cidr_rule(value):
 
 @cache
 def fetch_list(url):
-    content = subprocess.check_output(
-        ["curl", "-fsSL", "--retry", "2", "--max-time", "60", url]
-    ).decode("utf-8-sig")
+    content = download(url).decode("utf-8-sig")
     yaml_payload = content.lstrip().startswith("payload:")
     rules = []
     for line in content.splitlines():
@@ -146,7 +145,10 @@ def main():
                     else:
                         rules.update(dict.fromkeys(fetch_list(upstream)))
                         links.add(upstream)
-                except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+                except SourceUnavailable as error:
+                    print(f"::warning::{name}: {error}", file=sys.stderr)
+                    sys.exit(75)
+                except (OSError, ValueError, KeyError) as error:
                     raise SystemExit(f"{name}: {upstream}: {error}") from error
             if not rules:
                 raise SystemExit(f"{name}: no rules found")

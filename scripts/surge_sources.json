@@ -133,9 +133,6 @@
       "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Gitlab.yaml",
       "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Gitlab.list"
     ],
-    "Gitee": [
-      "v2fly:gitee"
-    ],
     "Google": [
       "v2fly:google"
     ],

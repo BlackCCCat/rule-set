@@ -90,7 +90,7 @@ jobs:
         run: |
           source scripts/ruleset_metadata.sh
 
-          domain_lists=('category-ads-all' 'category-httpdns-cn' 'apple' 'microsoft@cn' 'onedrive' 'microsoft' 'github' 'gitlab' 'gitee' 'gitbook' 'apple-intelligence' 'category-ai-!cn' 'amazon' 'shopify' 'category-ecommerce' 'paypal' 'wise' 'category-cryptocurrency' 'category-game-accelerator-cn' 'category-game-platforms-download@cn' 'category-games@cn' 'category-game-platforms-download' 'category-games-!cn' 'category-forums' 'talkatone' 'discord' 'line' 'telegram' 'signal' 'whatsapp' 'category-social-media-!cn' 'tiktok' 'bilibili' 'googlefcm' 'youtube' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'category-cdn-!cn' 'category-speedtest@cn' 'category-speedtest' 'test-ipv6@cn' 'test-ipv6' 'tld-!cn' 'category-public-tracker' 'tracker' 'category-pt@!cn' 'category-pt' 'category-anticensorship' 'gfw' 'private' 'nga' 'xiaohongshu' 'sina' 'zhihu' 'douban' 'coolapk')
+          domain_lists=('category-ads-all' 'category-httpdns-cn' 'apple' 'microsoft@cn' 'onedrive' 'microsoft' 'github' 'gitlab' 'gitbook' 'apple-intelligence' 'category-ai-!cn' 'amazon' 'shopify' 'category-ecommerce' 'paypal' 'wise' 'category-cryptocurrency' 'category-game-accelerator-cn' 'category-game-platforms-download@cn' 'category-games@cn' 'category-game-platforms-download' 'category-games-!cn' 'category-forums' 'talkatone' 'discord' 'line' 'telegram' 'signal' 'whatsapp' 'category-social-media-!cn' 'tiktok' 'bilibili' 'googlefcm' 'youtube' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'category-cdn-!cn' 'category-speedtest@cn' 'category-speedtest' 'test-ipv6@cn' 'test-ipv6' 'tld-!cn' 'category-public-tracker' 'tracker' 'category-pt@!cn' 'category-pt' 'category-anticensorship' 'gfw' 'private' 'nga' 'xiaohongshu' 'sina' 'zhihu' 'douban' 'coolapk')
 
           for list in "${domain_lists[@]}"; do
               cp "${mihomo_domains}/${list}.list" "download/meta/${list}.list"
@@ -492,20 +492,12 @@ jobs:
         if: env.inputs_unavailable != 'true'
         run: |
           source scripts/ruleset_metadata.sh
-          cat 'download/surge/GitHub.list' \
-              'download/surge/GitLab.list' \
-              'download/surge/Gitee.list' \
-              'download/surge/GitBook.list' \
-              'download/meta/github.list' \
-              'download/meta/gitlab.list' \
-              'download/meta/gitee.list' \
-              'download/meta/gitbook.list' \
-          > meta/gits.list
-          merge_sources 'meta/gits.list' \
-              'download/surge/GitHub.list' 'download/surge/GitLab.list' \
-              'download/surge/Gitee.list' 'download/surge/GitBook.list' \
-              'download/meta/github.list' 'download/meta/gitlab.list' \
-              'download/meta/gitee.list' 'download/meta/gitbook.list'
+          git_sources=(
+              'download/surge/GitHub.list' 'download/surge/GitLab.list' 'download/surge/GitBook.list'
+              'download/meta/github.list' 'download/meta/gitlab.list' 'download/meta/gitbook.list'
+          )
+          cat "${git_sources[@]}" > meta/gits.list
+          merge_sources 'meta/gits.list' "${git_sources[@]}"
 
       - name: Merge ai file
         if: env.inputs_unavailable != 'true'
@@ -772,11 +764,11 @@ jobs:
 
           grep -vxF -f 'meta/adrules.list' 'download/special/accelerated-china.list' > 'cn.list'
           merge_sources 'cn.list' 'download/special/accelerated-china.list'
-          sort 'custom/direct-need-to-remove.list' 'meta/tld-proxy.list' 'meta/cdn.list' 'meta/proxy.list' | uniq > tmp_remove.list
+          sort 'custom/direct-need-to-remove.list' 'meta/cdn.list' 'meta/proxy.list' | uniq > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' 'custom/direct.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
           merge_sources 'meta/cn.list' \
               'cn.list' 'custom/direct-need-to-remove.list' \
-              'meta/tld-proxy.list' 'meta/cdn.list' 'meta/proxy.list' 'custom/direct.list'
+              'meta/cdn.list' 'meta/proxy.list' 'custom/direct.list'
 
           awk '{ sub(/,no-resolve$/, ""); print }' meta/cncidr.list > meta/cncidr-resolve.list
           cp "$(metadata_sidecar meta/cncidr.list)" "$(metadata_sidecar meta/cncidr-resolve.list)"

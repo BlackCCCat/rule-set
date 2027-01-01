@@ -10,6 +10,7 @@
 
 - Surge 规则和 `mail` 的输入直接从原始上游下载，统一格式后再合并。每份输入的来源见 [Surge 上游清单](scripts/surge_sources.json)。
 - 新增 `media`、`mail`、`dns-cn`、`dns`、`apple_update` 规则，并将 Telegram 的域名、IP CIDR 和 ASN 规则合并为 `telegram`。
+- `gits` 移除了 Gitee。生成 `cn` 时取消按 `tld-proxy` 排除整个顶级域的处理，保留国内直连上游收录的 `gitee.io` 等域名。
 - 生成的文本规则会在文件顶部标注更新时间和上游链接。
 - 生成结果通过本仓库的 `ruleset` 分支发布，规则链接指向本仓库。
 
@@ -212,6 +213,7 @@ egern/
     <tr>
       <td><code>cn</code></td>
       <td>中国大陆域名
+      <br> 同时使用 <code>cn</code> 和 <code>tld-proxy</code> 时，请将 <code>cn</code> 放在前面，让 <code>gitee.io</code> 等域名优先匹配直连规则。
       <br> 不包含跨国网络服务提供商(如 Microsoft Apple 等)在中国大陆可直连的域名
       <br> 规则源:
       <a href="https://github.com/felixonmars/dnsmasq-china-list">@felixonmars/dnsmasq-china-list</a>
@@ -354,7 +356,7 @@ egern/
     </tr>
     <tr>
       <td><code>gits</code></td>
-      <td>Git仓库规则集合 <br> 包含 GitHub，GitLab，Gitee，GitBook
+      <td>GitHub、GitLab 和 GitBook 相关域名
       <br> 规则源:
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
       <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
@@ -582,7 +584,7 @@ egern/
     </tr>
     <tr>
       <td><code>tld-proxy</code></td>
-      <td>国外需要代理的顶级域名
+      <td>按顶级域名匹配的代理兜底规则，建议排在 <code>cn</code> 之后
       <br> 规则源:
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
       </td>

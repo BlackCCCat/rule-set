@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+from rule_warnings import warn
+
 
 class SourceUnavailable(Exception):
     pass
@@ -43,7 +45,7 @@ def download(url):
             reason = "empty source or HTML response"
 
     if saved.is_file() and saved.stat().st_size:
-        print(f"::warning::{url} ({reason}). Using cached source.", file=sys.stderr)
+        warn(f"{url} ({reason}). Using cached source.")
         return saved.read_bytes()
     raise SourceUnavailable(f"{url} ({reason}). No cached source available.")
 
@@ -52,5 +54,5 @@ if __name__ == "__main__":
     try:
         Path(sys.argv[2]).write_bytes(download(sys.argv[1]))
     except SourceUnavailable as error:
-        print(f"::warning::{error}", file=sys.stderr)
+        warn(error)
         sys.exit(75)

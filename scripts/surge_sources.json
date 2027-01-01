@@ -5,6 +5,7 @@
       "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AbemaTV.list",
       "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/AbemaTV.list"
     ],
+    "AWS": ["v2fly:aws"],
     "Amazon": [
       "v2fly:amazon",
       "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Amazon.yaml",
@@ -26,8 +27,7 @@
     ],
     "AppleProxy": [
       "https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/refs/heads/main/ConfigFile/Loon/Apple/no-cn-cdn-domain.list",
-      "https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/Apple-proxy.list",
-      "https://ruleset.skk.moe/List/non_ip/apple_services.conf"
+      "https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/main/Rulesets/Surge/Basic/Apple-proxy.list"
     ],
     "AppleTV": [
       "v2fly:apple-tvplus",

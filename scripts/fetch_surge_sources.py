@@ -9,6 +9,7 @@ from functools import cache
 from pathlib import Path
 
 from download_source import SourceUnavailable, download
+from rule_warnings import warn
 
 
 DLC_URL = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
@@ -146,7 +147,7 @@ def main():
                         rules.update(dict.fromkeys(fetch_list(upstream)))
                         links.add(upstream)
                 except SourceUnavailable as error:
-                    print(f"::warning::{name}: {error}", file=sys.stderr)
+                    warn(f"{name}: {error}")
                     sys.exit(75)
                 except (OSError, ValueError, KeyError) as error:
                     raise SystemExit(f"{name}: {upstream}: {error}") from error

@@ -10,7 +10,9 @@
 
 - Surge 规则和 `mail` 的输入直接从原始上游下载，统一格式后再合并。每份输入的来源见 [Surge 上游清单](scripts/surge_sources.json)。
 - 新增 `media`、`mail`、`dns-cn`、`dns`、`apple_update` 规则，并将 Telegram 的域名、IP CIDR 和 ASN 规则合并为 `telegram`。
-- `gits` 移除了 Gitee。生成 `cn` 时取消按 `tld-proxy` 排除整个顶级域的处理，保留国内直连上游收录的 `gitee.io` 等域名。
+- `gits` 不收录 Gitee。生成 `cn` 时保留直连上游中与 `proxy`、`tld-proxy` 整个顶级域匹配的站点，仍排除明确指定的代理站点。收紧 `github`、`gmail`、`okx` 等容易误匹配的关键词。
+- 从 `private` 移除 Apple 公网段，缩小 `apple-proxy`、`tiktok`、`disney` 和 `ecommerce` 的覆盖范围。先筛选各服务规则，再合并 `media` 和 `proxy`。
+- 构建时自动检查分流冲突，支持将规则警告汇总为一封邮件。详见[检查与邮件通知](#检查与邮件通知)。
 - 生成的文本规则会在文件顶部标注更新时间和上游链接。
 - 生成结果通过本仓库的 `ruleset` 分支发布，规则链接指向本仓库。
 
@@ -27,6 +29,8 @@
 规则下载遇到 404、空文件或网络故障时，Action 会发出警告，并优先复用同一链接上次成功构建的缓存。MRS 编译使用固定版本的 Mihomo，校验压缩包后再运行。若必需的规则源或编译工具没有可用副本，本次跳过发布，订阅继续使用上一版。
 
 服务规则在去重前过滤过宽的单段域名后缀，表中涉及的品牌专用顶级域仍可匹配。用于地域或通用代理分流的规则集可包含顶级域。
+
+建议把 `apple-cn`、`cn` 等直连规则放在 `proxy`、`gfw` 和 `tld-proxy` 等兜底规则之前。例如 `gitee.io` 同时符合 `cn` 的站点规则与 `tld-proxy` 的 `.io` 后缀规则。直连列表的来源是上游收录情况，域名后缀不限于 `.cn`。
 
 上游清单里的 `v2fly:<名称>` 对应 V2Fly 的 `data/<名称>`，构建时会展开其中引用的规则文件。查看某个发布规则的完整来源，以文件顶部的 `Sources` 为准。
 
@@ -86,6 +90,21 @@ quantumultx/
 egern/
    └── dmca.yaml
 ```
+
+## 检查与邮件通知
+
+[分流检查脚本](scripts/rule_scope.py)在生成完整规则后检查直连域名与代理关键词、Apple 直连与代理、抖音与 TikTok、代码托管与国内域名、媒体与 AI、电商与 AWS 等冲突。检查针对域名、后缀、指定关键词和 Apple 公网段，保留部分共用 CDN。命中时在 [Actions](https://github.com/BlackCCCat/rule-set/actions) 标出警告，列出数量和示例，供人工复核。冲突警告不会中断发布。
+
+如需邮件，在 [Actions Secrets](https://github.com/BlackCCCat/rule-set/settings/secrets/actions) 添加以下仓库密钥。请勿将地址和授权码写入代码或公开日志。
+
+| 密钥 | 用途 |
+| --- | --- |
+| `SMTP_HOST` | 发件服务的 SMTP 主机名 |
+| `SMTP_USER` | 用作登录账号和发件地址的完整邮箱 |
+| `SMTP_PASSWORD` | 邮箱服务商提供的 SMTP 授权码或应用专用密码 |
+| `ALERT_EMAIL` | 收件邮箱，可以和发件邮箱相同 |
+
+默认使用 465 端口和隐式 TLS。使用 STARTTLS 时，在 [Actions Variables](https://github.com/BlackCCCat/rule-set/settings/variables/actions) 设置 `SMTP_PORT` 为 `587`。每次构建有规则冲突、上游下载回退、跳过发布或 Mihomo 下载校验警告时，汇总去重后发一封邮件，附运行链接。无警告或密钥不全时不发信。发信失败不影响规则发布。工作流失败通知可另行在 [GitHub 通知设置](https://github.com/settings/notifications) 开启。
 
 ## 规则说明
 
@@ -149,11 +168,10 @@ egern/
     </tr>
     <tr>
       <td><code>apple-proxy</code></td>
-      <td>Apple 在中国大陆需要代理的规则，另合并 Apple Intelligence 规则
+      <td>Apple 的开发者、TestFlight、新闻、隐私中继和 Apple Intelligence 等服务。排除与 <code>apple-cn</code> 重叠的域名及全量 Apple 公网段。
       <br> 规则源:
       <a href="https://raw.githubusercontent.com/Elysian-Realme/FuGfConfig/refs/heads/main/ConfigFile/Loon/Apple/no-cn-cdn-domain.list">FuGfConfig · no-cn-cdn-domain.list</a>
-      <a href="https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/Apple-proxy.list">SS-Rule-Snippet · Apple-proxy.list</a>
-      <a href="https://ruleset.skk.moe/List/non_ip/apple_services.conf">SukkaW/Surge · apple_services.conf</a>
+      <a href="https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/main/Rulesets/Surge/Basic/Apple-proxy.list">SS-Rule-Snippet · Apple-proxy.list</a>
       <a href="custom/apple-intelligence.list">本仓库 · Apple Intelligence</a>
       <a href="https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/apple-intelligence.list">MetaCubeX · Apple Intelligence</a>
       </td>
@@ -213,7 +231,7 @@ egern/
     <tr>
       <td><code>cn</code></td>
       <td>中国大陆域名
-      <br> 同时使用 <code>cn</code> 和 <code>tld-proxy</code> 时，请将 <code>cn</code> 放在前面，让 <code>gitee.io</code> 等域名优先匹配直连规则。
+      <br> 同时使用 <code>cn</code> 和 <code>proxy</code>、<code>gfw</code> 或 <code>tld-proxy</code> 时，请将 <code>cn</code> 放在前面，让 <code>gitee.io</code> 等域名优先匹配直连规则。
       <br> 不包含跨国网络服务提供商(如 Microsoft Apple 等)在中国大陆可直连的域名
       <br> 规则源:
       <a href="https://github.com/felixonmars/dnsmasq-china-list">@felixonmars/dnsmasq-china-list</a>
@@ -254,7 +272,7 @@ egern/
     </tr>
     <tr>
       <td><code>disney</code></td>
-      <td>迪士尼 视频流媒体平台
+      <td>Disney+、Hotstar、Star+ 流媒体及相关登录和播放域名，排除乐园、商店等业务
       <br> 规则源:
       <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
       <a href="https://github.com/v2fly/domain-list-community">@v2fly/domain-list-community</a>
@@ -294,7 +312,7 @@ egern/
     </tr>
     <tr>
       <td><code>ecommerce</code></td>
-      <td>电子商务平台 <br> 包含 Amazon，eBay，Shopee，Shopify 等
+      <td>电子商务平台域名，包括 Amazon、eBay、Shopee、Shopify 等。排除已识别的广告域名、<a href="https://github.com/v2fly/domain-list-community/blob/master/data/aws">AWS</a> 域名和共享 IP 段。<code>amazon.com</code> 后缀仍覆盖 <code>aws.amazon.com</code> 等子域，如需独立分流请优先匹配。
       <br> 规则源:
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
       <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
@@ -493,7 +511,7 @@ egern/
     </tr>
     <tr>
       <td><code>private</code></td>
-      <td>私有网络地址
+      <td>局域网和保留地址，排除 Apple 公网段 <code>17.0.0.0/8</code>
       <br> 规则源:
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
       <a href="https://github.com/dler-io/Rules">@dler-io/Rules</a>
@@ -572,7 +590,7 @@ egern/
     </tr>
     <tr>
       <td><code>tiktok</code></td>
-      <td>TikTok 短视频平台
+      <td>TikTok 短视频平台，排除 Trae、MarsCode、CapCut 和与抖音共用的 <code>snssdk.com</code> 泛域名，保留具体的媒体节点
       <br> 规则源:
       <a href="https://github.com/ACL4SSR/ACL4SSR">@ACL4SSR/ACL4SSR</a>
       <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
@@ -1494,13 +1512,11 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/ecommerce.mrs">[meta/domain] ecommerce(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/ecommerce.list">[meta/domain] ecommerce(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/ecommerce.mrs">[meta/ipcidr] ecommerce(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/ecommerce.list">[meta/ipcidr] ecommerce(text)</a></td>
+        <td></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/ecommerce.mrs">[stash/domain] ecommerce(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/ecommerce.list">[stash/domain] ecommerce(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/ecommerce.mrs">[stash/ipcidr] ecommerce(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/ecommerce.list">[stash/ipcidr] ecommerce(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>

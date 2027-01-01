@@ -16,6 +16,7 @@ jobs:
     steps:
       - name: Set variables
         run: |
+          echo "RULE_WARNINGS=$RUNNER_TEMP/rule-warnings.log" >> "$GITHUB_ENV"
           echo "update_version=$(date -d '+8 hours' +%Y-%m-%d)" >> ${GITHUB_ENV}
           echo "update_time=$(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M:%S (UTC+8)')" >> ${GITHUB_ENV}
           echo "mihomo_domains=meta-rules/geo/geosite/classical" >> ${GITHUB_ENV}
@@ -532,7 +533,7 @@ jobs:
               'download/surge/Amazon.list' 'download/surge/eBay.list' \
               'download/surge/Shopee.list' 'download/surge/Shopify.list' \
               'download/meta/category-ecommerce.list' 'download/meta/amazon.list' \
-              'download/meta/shopify.list'
+              'download/meta/shopify.list' 'download/surge/AWS.list' 'meta/adrules.list'
 
       - name: Merge crypto file
         if: env.inputs_unavailable != 'true'
@@ -614,6 +615,12 @@ jobs:
           merge_sources 'meta/tiktok.list' \
               'download/surge/TikTok.list' 'download/meta/tiktok.list' \
               'download/special/tiktok-host.list'
+
+      - name: Filter service rules before aggregation
+        if: env.inputs_unavailable != 'true'
+        run: |
+          python3 scripts/rule_scope.py filter
+          cat meta/apple-cn.list.sources >> meta/apple-proxy.list.sources
 
       - name: Merge requested additional rulesets
         if: env.inputs_unavailable != 'true'
@@ -747,6 +754,7 @@ jobs:
           source scripts/ruleset_process.sh
           source scripts/ruleset_metadata.sh
 
+          python3 scripts/rule_scope.py proxy
           for file in meta/*.list ; do
               ruleset=$(basename "$file" .list)
               if grep -q '^IP-CIDR' "${file}"; then
@@ -764,7 +772,9 @@ jobs:
 
           grep -vxF -f 'meta/adrules.list' 'download/special/accelerated-china.list' > 'cn.list'
           merge_sources 'cn.list' 'download/special/accelerated-china.list'
-          sort 'custom/direct-need-to-remove.list' 'meta/cdn.list' 'meta/proxy.list' | uniq > tmp_remove.list
+          # A fallback TLD must not erase every direct site below it.
+          awk -F, '!($1 == "DOMAIN-SUFFIX" && $2 !~ /[.]/)' meta/proxy.list > tmp_proxy_sites.list
+          sort -u custom/direct-need-to-remove.list meta/cdn.list tmp_proxy_sites.list > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' 'custom/direct.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
           merge_sources 'meta/cn.list' \
               'cn.list' 'custom/direct-need-to-remove.list' \
@@ -782,6 +792,10 @@ jobs:
           done
 
           rm -f meta/fake-ip-filter.list
+
+      - name: Check routing conflicts
+        if: env.inputs_unavailable != 'true'
+        run: python3 scripts/rule_scope.py audit
 
       - name: Generate meta domains
         if: env.inputs_unavailable != 'true'
@@ -1047,6 +1061,18 @@ jobs:
         with:
           path: .rule-sources
           key: rule-sources-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Email rule warnings if configured
+        if: always() && hashFiles('scripts/rule_warnings.py') != ''
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+        run: python3 scripts/rule_warnings.py
 
       - name: Delete old workflow runs
         uses: Mattraks/delete-workflow-runs@v2

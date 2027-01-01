@@ -17,7 +17,7 @@ require_source() {
     "$@" || status=$?
     if [[ $status == 75 && -n ${GITHUB_ENV:-} ]]; then
         echo "inputs_unavailable=true" >> "$GITHUB_ENV"
-        echo "::warning::Skipping publication. The previous ruleset remains available."
+        python3 scripts/rule_warnings.py "Skipping publication. The previous ruleset remains available."
         exit 0
     fi
     return "$status"

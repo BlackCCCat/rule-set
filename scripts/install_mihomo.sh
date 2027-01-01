@@ -17,11 +17,11 @@ install_package() {
 
     if ! verified "$archive" "$checksum"; then
         if ! curl -fsSL --retry 2 --max-time 90 "$url" -o "$archive.part"; then
-            echo "::warning::Could not download $url"
+            python3 scripts/rule_warnings.py "Could not download $url"
             return 1
         fi
         if ! verified "$archive.part" "$checksum"; then
-            echo "::warning::Checksum mismatch for $url"
+            python3 scripts/rule_warnings.py "Checksum mismatch for $url"
             return 1
         fi
         mv "$archive.part" "$archive" || return 1

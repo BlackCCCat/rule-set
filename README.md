@@ -1490,13 +1490,11 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/dmm.mrs">[meta/domain] dmm(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/dmm.list">[meta/domain] dmm(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/dmm.mrs">[meta/ipcidr] dmm(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/dmm.list">[meta/ipcidr] dmm(text)</a></td>
+        <td></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/dmm.mrs">[stash/domain] dmm(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/dmm.list">[stash/domain] dmm(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/dmm.mrs">[stash/ipcidr] dmm(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/dmm.list">[stash/ipcidr] dmm(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>
@@ -1542,13 +1540,11 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/games.mrs">[meta/domain] games(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/games.list">[meta/domain] games(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/games.mrs">[meta/ipcidr] games(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/games.list">[meta/ipcidr] games(text)</a></td>
+        <td></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/games.mrs">[stash/domain] games(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/games.list">[stash/domain] games(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/games.mrs">[stash/ipcidr] games(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/games.list">[stash/ipcidr] games(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>
@@ -1782,13 +1778,11 @@ egern/
     <tr>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/socialmedia-cn.mrs">[meta/domain] socialmedia-cn(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/domain/socialmedia-cn.list">[meta/domain] socialmedia-cn(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/socialmedia-cn.mrs">[meta/ipcidr] socialmedia-cn(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/meta/ipcidr/socialmedia-cn.list">[meta/ipcidr] socialmedia-cn(text)</a></td>
+        <td></td>
         <td></td>
         <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/socialmedia-cn.mrs">[stash/domain] socialmedia-cn(mrs)</a><br><br>
         <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/domain/socialmedia-cn.list">[stash/domain] socialmedia-cn(text)</a></td>
-        <td><a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/socialmedia-cn.mrs">[stash/ipcidr] socialmedia-cn(mrs)</a><br><br>
-        <a href="https://github.com/BlackCCCat/rule-set/raw/refs/heads/ruleset/stash/ipcidr/socialmedia-cn.list">[stash/ipcidr] socialmedia-cn(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>

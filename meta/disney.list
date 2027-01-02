@@ -1,0 +1,36 @@
+# Updated: 2027-01-02 11:36:23 (UTC+8)
+# Sources:
+# - https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/disney.list
+# - https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Disney.list
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/abc
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bamtech
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/disney
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/espn
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hotstar
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hulu
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/marvel
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/nationalgeographic
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/starplus
+DOMAIN-SUFFIX,bamgrid.com
+DOMAIN-SUFFIX,bamtech.net
+DOMAIN-SUFFIX,cdn.registerdisney.go.com
+DOMAIN-SUFFIX,cdn.unid.go.com
+DOMAIN-SUFFIX,disney-plus.net
+DOMAIN-SUFFIX,disney-portal.my.onetrust.com
+DOMAIN-SUFFIX,disneyaccount.com
+DOMAIN-SUFFIX,disneyplus.com
+DOMAIN-SUFFIX,disneyredirects.com
+DOMAIN-SUFFIX,disneystreaming.com
+DOMAIN-SUFFIX,disneysubscription.com
+DOMAIN-SUFFIX,dssedge.com
+DOMAIN-SUFFIX,dssott.com
+DOMAIN-SUFFIX,hotstar-cdn.net
+DOMAIN-SUFFIX,hotstar-labs.com
+DOMAIN-SUFFIX,hotstar.com
+DOMAIN-SUFFIX,hotstarext.com
+DOMAIN-SUFFIX,hsprepack.akamaized.net
+DOMAIN-SUFFIX,starott.com
+DOMAIN-SUFFIX,starplus.com
+DOMAIN-SUFFIX,streamingdisney.net
+DOMAIN-SUFFIX,watchdisneyfe.com
+PROCESS-NAME,com.disney.disneyplus

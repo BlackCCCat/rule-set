@@ -1,0 +1,35 @@
+# Updated: 2027-01-02 11:36:23 (UTC+8)
+# Sources:
+# - https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/disney.list
+# - https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Disney.list
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/abc
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bamtech
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/disney
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/espn
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hotstar
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hulu
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/marvel
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/nationalgeographic
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/starplus
+HOST-SUFFIX,bamgrid.com,disney
+HOST-SUFFIX,bamtech.net,disney
+HOST-SUFFIX,cdn.registerdisney.go.com,disney
+HOST-SUFFIX,cdn.unid.go.com,disney
+HOST-SUFFIX,disney-plus.net,disney
+HOST-SUFFIX,disney-portal.my.onetrust.com,disney
+HOST-SUFFIX,disneyaccount.com,disney
+HOST-SUFFIX,disneyplus.com,disney
+HOST-SUFFIX,disneyredirects.com,disney
+HOST-SUFFIX,disneystreaming.com,disney
+HOST-SUFFIX,disneysubscription.com,disney
+HOST-SUFFIX,dssedge.com,disney
+HOST-SUFFIX,dssott.com,disney
+HOST-SUFFIX,hotstar-cdn.net,disney
+HOST-SUFFIX,hotstar-labs.com,disney
+HOST-SUFFIX,hotstar.com,disney
+HOST-SUFFIX,hotstarext.com,disney
+HOST-SUFFIX,hsprepack.akamaized.net,disney
+HOST-SUFFIX,starott.com,disney
+HOST-SUFFIX,starplus.com,disney
+HOST-SUFFIX,streamingdisney.net,disney
+HOST-SUFFIX,watchdisneyfe.com,disney

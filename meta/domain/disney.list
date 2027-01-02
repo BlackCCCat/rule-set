@@ -1,0 +1,35 @@
+# Updated: 2027-01-02 11:36:23 (UTC+8)
+# Sources:
+# - https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/disney.list
+# - https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Disney.list
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/abc
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/bamtech
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/disney
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/espn
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hotstar
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/hulu
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/marvel
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/nationalgeographic
+# - https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/starplus
++.bamgrid.com
++.bamtech.net
++.cdn.registerdisney.go.com
++.cdn.unid.go.com
++.disney-plus.net
++.disney-portal.my.onetrust.com
++.disneyaccount.com
++.disneyplus.com
++.disneyredirects.com
++.disneystreaming.com
++.disneysubscription.com
++.dssedge.com
++.dssott.com
++.hotstar-cdn.net
++.hotstar-labs.com
++.hotstar.com
++.hotstarext.com
++.hsprepack.akamaized.net
++.starott.com
++.starplus.com
++.streamingdisney.net
++.watchdisneyfe.com
